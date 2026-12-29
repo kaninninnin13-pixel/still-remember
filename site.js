@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s);
 const strings=[...document.querySelectorAll('[data-en]')];
 strings.forEach(el=>el.dataset.th=el.textContent);
 const windows=/^Win/i.test(navigator.userAgentData?.platform||navigator.platform||'');
-const url='https://github.com/kaninninnin13-pixel/still-remember/releases/download/v7.0/StillRemember.exe';
+const url='https://github.com/kaninninnin13-pixel/still-remember/releases/download/v7.0.3/StillRemember.exe';
 const lang=$('#lang'),download=$('#downloadBtn'),notice=$('#notice');
 let en=location.hash==='#en';
 try{en=en||localStorage.getItem('stillLang')==='en'}catch{}
