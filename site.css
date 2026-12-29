@@ -42,3 +42,18 @@ dialog{background:#10171c;padding:0;border:1px solid #52616b;max-width:96vw;max-
 @media(max-width:540px){.brand{font-size:12px;gap:9px}.brand img{width:35px;height:35px}.nav{height:72px}#lang{font-size:13px;padding:8px}.hero{min-height:715px;align-items:flex-end}.opening{padding:160px 0 84px}.back{background-position:48% center}.opening p{margin:22px 0}.tag{font-size:12px}.tag b{width:22px}h1{font-size:clamp(40px,14vw,67px)}html[lang=en] h1{font-size:14vw}.subtitle{font-size:13px;letter-spacing:.32em}.spec{font-size:11px}.buttons{gap:10px}.primary,.ghost{padding:10px 15px;font-size:15px;min-height:49px}.cards{gap:23px}.copy{padding:20px}.grid{gap:10px}.grid span{position:static;padding:9px;background:none;font-size:13px}.grid button{align-self:start}footer{flex-wrap:wrap}.box{padding:30px 16px}summary{font-size:18px}.eyebrow{font-size:12px}.poster strong,.poster span{top:12px;font-size:12px}p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 article,.split>*,.grid>*,.inner,.box,.copy{min-width:0}p,h2,h3,code,.spec{overflow-wrap:anywhere} @media(max-width:390px){.brand{font-size:11px}.opening p{max-width:100%}.caption{font-size:10px}}
+
+@font-face{font-family:Kanit;src:url(kanit-Kanit-SemiBold.ttf);font-weight:600 900;font-display:swap}
+@font-face{font-family:Sarabun;src:url(sarabun-Sarabun-Medium.ttf);font-display:swap}
+:root{--ink:#0d0c0d;--paper:#f5ede6;--amber:#ff937d;--rule:#403736;--faint:#c3b9b5;font-family:Sarabun,sans-serif}
+h1,h2,h3,.primary,.build b{font-family:Kanit,sans-serif;letter-spacing:0}
+.hero .back{background-image:url(last-station.png)}
+.back:before{background:linear-gradient(90deg,#0a080af5,transparent 92%),linear-gradient(#100c10bb,transparent 50%,var(--ink))}
+.primary{background:#ac392c;color:white}
+.build{display:grid;grid-template-columns:160px 1fr auto;align-items:center;border-top:1px solid var(--rule);gap:20px;padding:25px 18px;color:#d8ceca}
+.build:hover,.build.current{background:#221b1b}
+.build b{color:#fff;font-size:21px}.build a,.archive-link{color:var(--amber);font-weight:600}
+.archive-link{display:block;margin:20px auto}
+.build a:hover,.archive-link:hover{text-decoration:underline}
+@media(max-width:800px){.build{grid-template-columns:1fr auto;font-size:15px;padding:20px 10px;gap:8px}.build span{grid-row:2;grid-column:1/-1}.build b{font-size:17px}.nav nav{display:none}}
+.hero .offer{font-size:16px;color:#ffbea4;margin:12px 0;line-height:1.55;max-width:510px}

@@ -2,12 +2,12 @@
 
 รวมเรื่องสยองขวัญมุมมองบุคคลที่หนึ่งจากความทรงจำของคนที่อยู่ในเหตุการณ์ แต่ละตอนมีตัวละคร สถานที่ และปริศนาของตัวเอง
 
-**[เว็บไซต์เกม](https://kaninninnin13-pixel.github.io/still-remember/)**　·　[ดาวน์โหลด StillRemember.exe สำหรับ Windows 64 บิต](https://github.com/kaninninnin13-pixel/still-remember/releases/download/v7.0.3/StillRemember.exe)
+**[เว็บไซต์เกม](https://kaninninnin13-pixel.github.io/still-remember/)**　·　[ดาวน์โหลด StillRemember.exe สำหรับ Windows 64 บิต](https://github.com/kaninninnin13-pixel/still-remember/releases/download/v7.1.0/StillRemember.exe)
 
 | EP 01 · KM 47 | EP 02 · สถานีสุดท้าย |
 | --- | --- |
 | ![KM 47](station.png) | ![ภาพแนวคิดสถานีสุดท้าย](last-station.png) |
-| เล่นได้แล้ว · ไทย / อังกฤษ | Coming Soon · ภาพแนวคิดเท่านั้น |
+| เล่นได้แล้ว · ไทย / อังกฤษ | เดโมสองคน 15 นาที • ตัวเต็ม Coming Soon |
 
 ## การควบคุม
 
@@ -22,3 +22,5 @@ WASD เดิน · E ใช้งาน · T เปิดมือถือ ·
 EP 01 ต้องใช้ไมโครโฟนทั้งสองจุดซ่อน เกมตรวจระดับเสียงในเครื่อง 12 วินาทีหลังทดสอบไมค์ ไม่มีการเก็บหรือส่งไฟล์เสียง
 
 EP 01 requires a microphone while hiding. After the input check, stay quiet for 12 seconds. No audio recordings are saved or sent.
+
+[ประวัติและดาวน์โหลด 5 เวอร์ชันก่อนหน้า](https://kaninninnin13-pixel.github.io/still-remember/#updates)
