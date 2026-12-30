@@ -1,0 +1,58 @@
+name: Desktop launch test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  launch:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    steps:
+      - name: Fetch and check release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if [ "$RUNNER_OS" = macOS ]; then
+            archive=StillRemember-macOS-universal.zip
+            hash=de1d32bc248851a1152e701e02cd79ea305289dce783fe917aad07c154d08457
+          else
+            archive=StillRemember-Linux-x86_64.zip
+            hash=2bad14d89e71852a5a78845f2ad1726402fc503c56415935aac6e655e8428338
+          fi
+          gh release download v7.2.0 -R "$GITHUB_REPOSITORY" -p "$archive"
+          echo "$hash  $archive" | shasum -a 256 -c -
+      - name: Test the installed game
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" = macOS ]; then
+            ditto -x -k StillRemember-macOS-universal.zip .
+            codesign --verify --verbose --deep --strict "Still Remember.app"
+            exe="Still Remember.app/Contents/MacOS/StillRemember"
+            lipo -archs "$exe"
+          else
+            unzip -q StillRemember-Linux-x86_64.zip
+            exe=StillRemember/StillRemember
+          fi
+          test -x "$exe"
+          cat > verify.gd <<'TEST'
+          extends SceneTree
+          func _initialize(): go.call_deferred()
+          func go():
+              for scene in ["start", "night", "station", "split", "start"]:
+                  if change_scene_to_file("res://"+scene+".tscn")!=OK: quit(3);return
+                  await create_timer(1.2).timeout
+                  if not current_scene or not current_scene.get_script(): quit(4);return
+                  print("Loaded ",scene)
+              print("SR_BOOT_OK")
+              root.get_node("ExitGuard").finish()
+          TEST
+          "./$exe" --headless --audio-driver Dummy --script "$PWD/verify.gd" 2>&1 | tee log.txt
+          grep SR_BOOT_OK log.txt
+          ! grep -E 'SCRIPT ERROR|Failed to load' log.txt
