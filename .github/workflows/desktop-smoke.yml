@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, ubuntu-24.04]
+        os: [macos-15-intel, macos-26, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
@@ -47,12 +47,20 @@ jobs:
           func go():
               for scene in ["start", "night", "station", "split", "start"]:
                   if change_scene_to_file("res://"+scene+".tscn")!=OK: quit(3);return
-                  await create_timer(1.2).timeout
+                  await create_timer(2.2).timeout
                   if not current_scene or not current_scene.get_script(): quit(4);return
-                  print("Loaded ",scene)
+                  print("Loaded ",scene," FPS ",Engine.get_frames_per_second())
               print("SR_BOOT_OK")
               root.get_node("ExitGuard").finish()
           TEST
-          "./$exe" --headless --audio-driver Dummy --script "$PWD/verify.gd" 2>&1 | tee log.txt
+          if [ "$RUNNER_OS" = Linux ]; then
+            export LIBGL_ALWAYS_SOFTWARE=1
+            xvfb-run -a "./$exe" --audio-driver Dummy --resolution 1280x720 --script "$PWD/verify.gd" 2>&1 | tee log.txt
+          else
+            "./$exe" --headless --audio-driver Dummy --script "$PWD/verify.gd" 2>&1 | tee headless.txt
+            grep SR_BOOT_OK headless.txt
+            "./$exe" --audio-driver Dummy --resolution 1280x720 --script "$PWD/verify.gd" 2>&1 | tee log.txt
+          fi
           grep SR_BOOT_OK log.txt
           ! grep -E 'SCRIPT ERROR|Failed to load' log.txt
+
