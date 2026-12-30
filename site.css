@@ -57,3 +57,5 @@ h1,h2,h3,.primary,.build b{font-family:Kanit,sans-serif;letter-spacing:0}
 .build a:hover,.archive-link:hover{text-decoration:underline}
 @media(max-width:800px){.build{grid-template-columns:1fr auto;font-size:15px;padding:20px 10px;gap:8px}.build span{grid-row:2;grid-column:1/-1}.build b{font-size:17px}.nav nav{display:none}}
 .hero .offer{font-size:16px;color:#ffbea4;margin:12px 0;line-height:1.55;max-width:510px}
+
+.platforms{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-top:22px}.platforms>a,.platforms button{display:flex;flex:1 1 155px;flex-direction:column;justify-content:center;align-items:center;min-height:74px;padding:12px 14px!important;margin:0!important;border-radius:6px;text-decoration:none;font-weight:700;line-height:1.45}.platforms>a{color:#f9e7d2;border:1px solid #63504b;background:#211e1c}.platforms>a:hover,.platforms>a:focus-visible{border-color:#ff9367;background:#39261e}.platforms a[hidden]{display:none}.platforms small{font-size:11px;color:#d1bcb0;font-weight:400}.mobile-soon{margin:18px 0 9px;font-size:12px;color:#efa57f;letter-spacing:.14em}

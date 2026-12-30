@@ -2,7 +2,11 @@
 
 รวมเรื่องสยองขวัญมุมมองบุคคลที่หนึ่งจากความทรงจำของคนที่อยู่ในเหตุการณ์ แต่ละตอนมีตัวละคร สถานที่ และปริศนาของตัวเอง
 
-**[เว็บไซต์เกม](https://kaninninnin13-pixel.github.io/still-remember/)**　·　[ดาวน์โหลด StillRemember.exe สำหรับ Windows 64 บิต](https://github.com/kaninninnin13-pixel/still-remember/releases/download/v7.1.1/StillRemember.exe)
+**[เว็บไซต์เกม](https://kaninninnin13-pixel.github.io/still-remember/)**　·　[ดาวน์โหลด StillRemember.exe สำหรับ Windows 64 บิต](https://github.com/kaninninnin13-pixel/still-remember/releases/download/v7.2.0/StillRemember.exe)
+
+[macOS Universal · รุ่นทดสอบ](https://github.com/kaninninnin13-pixel/still-remember/releases/download/v7.2.0/StillRemember-macOS-universal.zip)　·　[Linux x86-64 · รุ่นทดสอบ](https://github.com/kaninninnin13-pixel/still-remember/releases/download/v7.2.0/StillRemember-Linux-x86_64.zip)　·　Mobile Coming Soon
+
+EP 02 ใช้ 7.2.0 ทั้งคู่ คุยในห้องรอก่อนกดพร้อมได้ด้วยข้อความหรือกด V / LT ค้าง
 
 | EP 01 · KM 47 | EP 02 · สถานีสุดท้าย |
 | --- | --- |
