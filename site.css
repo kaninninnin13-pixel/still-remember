@@ -59,3 +59,22 @@ h1,h2,h3,.primary,.build b{font-family:Kanit,sans-serif;letter-spacing:0}
 .hero .offer{font-size:16px;color:#ffbea4;margin:12px 0;line-height:1.55;max-width:510px}
 
 .platforms{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-top:22px}.platforms>a,.platforms button{display:flex;flex:1 1 155px;flex-direction:column;justify-content:center;align-items:center;min-height:74px;padding:12px 14px!important;margin:0!important;border-radius:6px;text-decoration:none;font-weight:700;line-height:1.45}.platforms>a{color:#f9e7d2;border:1px solid #63504b;background:#211e1c}.platforms>a:hover,.platforms>a:focus-visible{border-color:#ff9367;background:#39261e}.platforms a[hidden]{display:none}.platforms small{font-size:11px;color:#d1bcb0;font-weight:400}.mobile-soon{margin:18px 0 9px;font-size:12px;color:#efa57f;letter-spacing:.14em}
+
+[hidden]{display:none!important}
+.inner *{min-width:0}
+.hero{min-height:min(94svh,900px)}
+.opening{padding-block:clamp(110px,17vh,190px) 92px}
+.inner :is(h1,h2,h3,p,code,summary,.build span){overflow-wrap:anywhere}
+.inner h1{font-size:clamp(42px,8vw,126px);line-height:1.24}
+.buttons,.nav,.spec{flex-wrap:wrap}
+.box{background:linear-gradient(130deg,#18282b,#0b1014 65%);text-align:left;position:relative}
+.box p,.box details{margin-inline:0;max-width:78ch}
+.box .seal{float:right}
+.box .platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-block:30px}
+.box .platforms a{display:flex;flex-direction:column;align-items:flex-start;gap:9px;text-align:left;border:1px solid #46605e;background:#152224;color:#f8eee1;padding:21px;border-radius:6px;transition:background .2s,color .2s;white-space:normal}
+.box .platforms strong{font-size:24px}
+.box .platforms small{color:inherit;font:13px monospace;opacity:.86}
+.box .platforms a:is(:hover,:focus-visible),.box #downloadBtn{background:#ffc095;color:#21170e}
+.box #downloadBtn:hover{background:#ffe2ca}
+#updates .build:first-of-type,.build:has(b:first-child):nth-child(3){background:#152224}
+@media(max-width:800px){.box .seal{display:none}.caption{display:none}.inner{width:92%}.nav{gap:8px}.build a{white-space:normal}.buttons>*{max-width:100%}.box .platforms a{gap:5px;padding:16px}.hero .spec{letter-spacing:1px;white-space:normal}}
