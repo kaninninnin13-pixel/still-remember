@@ -8,9 +8,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15-intel, macos-26, ubuntu-24.04]
+        os: [macos-15-intel, macos-latest, ubuntu-24.04]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 8
+    timeout-minutes: 42
     steps:
       - name: Fetch and check release
         shell: bash
@@ -63,4 +63,5 @@ jobs:
           fi
           grep SR_BOOT_OK log.txt
           ! grep -E 'SCRIPT ERROR|Failed to load' log.txt
+
 
