@@ -20,12 +20,12 @@ jobs:
           set -eu
           if [ "$RUNNER_OS" = macOS ]; then
             archive=StillRemember-macOS-universal.zip
-            hash=b8dfc185d97332efbc7ab78206fefd5f60fd61d3d7e71d5ce31d80ceaa3e98a3
+            hash=02bcfb9e1dcf28881646efaef03bd0f6af31aa8dc0207ed30706d280d6c9700c
           else
             archive=StillRemember-Linux-x86_64.zip
-            hash=6359da086f041eae8a779cb3829ef16d4bf5736c769559fbbf5d4e1025723aec
+            hash=d62bb091bf42fbfd2d7a130885d770d6c08b59744730a2864a4538fb7c1e99fe
           fi
-          gh release download v7.4.0 -R "$GITHUB_REPOSITORY" -p "$archive"
+          gh release download v7.4.1 -R "$GITHUB_REPOSITORY" -p "$archive"
           echo "$hash  $archive" | shasum -a 256 -c -
       - name: Test the installed game
         shell: bash
