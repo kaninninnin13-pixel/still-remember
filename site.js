@@ -5,7 +5,7 @@ strings.forEach(el=>el.dataset.th=el.textContent);
 const windows=/^Win/i.test(navigator.userAgentData?.platform||navigator.platform||'');
 const android=/Android/i.test(navigator.userAgent)||navigator.userAgentData?.platform==='Android';
 const phone=android||/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-$('.client750').hidden=!windows||phone;
+$('.client750').hidden=phone;
 if(android){
  const apk=$('.platforms a[href$=".apk"]');
  if(apk){apk.classList.add('apk-first');$('.platforms').prepend(apk);}
@@ -18,7 +18,7 @@ function render(){
  document.title=en?'Still Remember — เรื่องที่ยังจำ':'เรื่องที่ยังจำ — Still Remember';
  for(const el of strings)el.textContent=en?el.dataset.en:el.dataset.th;
  lang.innerHTML=en?'<span>TH /</span> EN':'TH <span>/ EN</span>';
- notice.textContent=android?(en?"Mobile downloads are paused for maintenance.":"ปิดดาวน์โหลดมือถือชั่วคราวระหว่างปรับปรุงระบบ"):en?"Windows · Open the EXE directly. Mac and Linux test builds · Extract the full ZIP.":"Windows เปิด EXE ได้ทันที • Mac และ Linux รุ่นทดสอบ ให้แตก ZIP ก่อนเปิด";
+ notice.textContent=android?(en?"Mobile downloads are paused for maintenance.":"ปิดดาวน์โหลดมือถือชั่วคราวระหว่างปรับปรุงระบบ"):en?"Windows: launch the EXE. On Mac and Linux extract the ZIP, then open the Client.":"Windows เปิด EXE • Mac และ Linux ให้แตก ZIP แล้วเปิด Client";
 }
 lang.onclick=()=>{en=!en;render();try{localStorage.setItem('stillLang',en?'en':'th')}catch{}};
 const modal=$('dialog'),gallery=[...document.querySelectorAll('.grid button')];

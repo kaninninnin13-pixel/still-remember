@@ -20,12 +20,12 @@ jobs:
           set -eu
           if [ "$RUNNER_OS" = macOS ]; then
             archive=StillRemember-macOS-universal.zip
-            hash=dd231b08550b65c5278e4bfb0b2174bbe2da68682b7ddd731fb35bb215afe5fc
+            hash=99a3360fb777efe0e14cf16d3ebfd211b8ee013111cc56e4ecf4b566dd965065
           else
             archive=StillRemember-Linux-x86_64.zip
-            hash=bda285c51b1fb6aed86b0e65e781b0f81bf1ffb0cfb3ba2b66fdf17aae8bb104
+            hash=67a14411e00f3881d96d37418cfe046e573aada1c27809aa6c44ce1fed057d23
           fi
-          gh release download v7.5.0 -R "$GITHUB_REPOSITORY" -p "$archive"
+          gh release download v7.6.0 -R "$GITHUB_REPOSITORY" -p "$archive"
           echo "$hash  $archive" | shasum -a 256 -c -
       - name: Test the installed game
         shell: bash
@@ -63,3 +63,4 @@ jobs:
           fi
           grep SR_BOOT_OK log.txt
           ! grep -E 'SCRIPT ERROR|Failed to load' log.txt
+
