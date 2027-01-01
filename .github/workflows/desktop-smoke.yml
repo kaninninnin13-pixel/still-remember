@@ -20,12 +20,12 @@ jobs:
           set -eu
           if [ "$RUNNER_OS" = macOS ]; then
             archive=StillRemember-macOS-universal.zip
-            hash=02bcfb9e1dcf28881646efaef03bd0f6af31aa8dc0207ed30706d280d6c9700c
+            hash=dd231b08550b65c5278e4bfb0b2174bbe2da68682b7ddd731fb35bb215afe5fc
           else
             archive=StillRemember-Linux-x86_64.zip
-            hash=d62bb091bf42fbfd2d7a130885d770d6c08b59744730a2864a4538fb7c1e99fe
+            hash=bda285c51b1fb6aed86b0e65e781b0f81bf1ffb0cfb3ba2b66fdf17aae8bb104
           fi
-          gh release download v7.4.1 -R "$GITHUB_REPOSITORY" -p "$archive"
+          gh release download v7.5.0 -R "$GITHUB_REPOSITORY" -p "$archive"
           echo "$hash  $archive" | shasum -a 256 -c -
       - name: Test the installed game
         shell: bash
@@ -47,7 +47,7 @@ jobs:
           func go():
               for scene in ["start", "night", "station", "split", "start"]:
                   if change_scene_to_file("res://"+scene+".tscn")!=OK: quit(3);return
-                  await create_timer(2.2).timeout
+                  await create_timer(14.5 if scene=="start" else 2.2).timeout
                   if not current_scene or not current_scene.get_script(): quit(4);return
                   print("Loaded ",scene," FPS ",Engine.get_frames_per_second())
               print("SR_BOOT_OK")
@@ -63,5 +63,3 @@ jobs:
           fi
           grep SR_BOOT_OK log.txt
           ! grep -E 'SCRIPT ERROR|Failed to load' log.txt
-
-

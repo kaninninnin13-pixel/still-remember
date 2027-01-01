@@ -10,7 +10,7 @@ header{position:absolute;inset:0 0 auto;z-index:2}
 #lang{font:bold 15px monospace;border:1px solid #ffffff47;padding:10px 12px;border-radius:4px;white-space:nowrap}#lang span{color:#93a4ac}
 .hero{isolation:isolate;position:relative;display:flex;align-items:center;min-height:min(915px,max(745px,94svh));overflow:hidden}
 .back,.back:after,.back:before{position:absolute;inset:0;content:""}
-.back{z-index:-1;background:url(station.png) no-repeat 85% 50% / cover;animation:focus 23s ease-in-out alternate infinite}
+.back{z-index:-1;background:url(relay.png) no-repeat 85% 50% / cover;animation:focus 23s ease-in-out alternate infinite}
 .back:before{background:linear-gradient(90deg,#080e13fb,#080f15e8 23%,#080e14ab 41%,#080e1412 78%),linear-gradient(#070b10e8,transparent 27%,transparent 60%,#0a0f12 99%)}
 .back:after{background:repeating-linear-gradient(transparent 0 3px,#070a1118 3px 4px)}
 @keyframes focus{to{transform:scale(1.045)}}
@@ -78,3 +78,7 @@ h1,h2,h3,.primary,.build b{font-family:Kanit,sans-serif;letter-spacing:0}
 .box #downloadBtn:hover{background:#ffe2ca}
 #updates .build:first-of-type,.build:has(b:first-child):nth-child(3){background:#152224}
 @media(max-width:800px){.box .seal{display:none}.caption{display:none}.inner{width:92%}.nav{gap:8px}.build a{white-space:normal}.buttons>*{max-width:100%}.box .platforms a{gap:5px;padding:16px}.hero .spec{letter-spacing:1px;white-space:normal}}
+
+.client750{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;padding:clamp(20px,3vw,40px);margin:22px 0;background:linear-gradient(105deg,#0b1115 12%,#10191bd9 65%,#181c1d9c),url(relay.png) center/cover;border:1px solid #a57748}.client750 div{flex:1 1 370px;min-width:0}.client750 h3{font:500 clamp(22px,3vw,36px)/1.2 system-ui;color:#fff;margin:8px 0}.client750 small{color:#ffc183}.client750 p{margin:0;max-width:54ch;line-height:1.7;color:#dedad2}.client750 a{background:#da293d;color:#fff;padding:14px 24px;text-decoration:none;font-weight:700}.client750 a:hover,.client750 a:focus-visible{background:#b71c32}
+
+.client750[hidden]{display:none!important}.platforms a.apk-first{border-color:#ff606b}.client750 small{color:#ffa5a5}
