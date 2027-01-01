@@ -1,0 +1,46 @@
+name: Native desktop test
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  client:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - name: Download verified client
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" = macOS ]; then
+            file=Client-macOS.zip
+            sha=0d0863bddaa87b84012bbafdd513df9a4bf59cd9cddf84344e3e15318e6bf6ad
+          else
+            file=Client-Linux.zip
+            sha=9d7d3d15a54688d2d44351092d8da170af32f7bfbd622e910d0df70d16c1a6c3
+          fi
+          gh release download v7.6.1 -R "$GITHUB_REPOSITORY" -p "$file"
+          echo "$sha  $file" | shasum -a 256 -c -
+      - name: Exercise native controls
+        env:
+          SR_UI_TEST: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$RUNNER_OS" = macOS ]; then
+            ditto -x -k Client-macOS.zip .
+            codesign --verify --deep --strict 'Still Remember Client.app'
+            'Still Remember Client.app/Contents/MacOS/StillRememberClient' 2>&1 | tee result.log
+            grep SR_NATIVE_MAC_OK result.log
+          else
+            unzip -q Client-Linux.zip
+            xvfb-run -a StillRememberClient/StillRememberClient 2>&1 | tee result.log
+            grep SR_NATIVE_GTK_OK result.log
+            ! grep -E 'CRITICAL|panic:' result.log
+          fi
+
