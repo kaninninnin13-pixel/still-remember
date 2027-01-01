@@ -18,7 +18,7 @@ function render(){
  document.title=en?'Still Remember — เรื่องที่ยังจำ':'เรื่องที่ยังจำ — Still Remember';
  for(const el of strings)el.textContent=en?el.dataset.en:el.dataset.th;
  lang.innerHTML=en?'<span>TH /</span> EN':'TH <span>/ EN</span>';
- notice.textContent=android?(en?"Download the Android APK directly. No launcher required.":"Android กดดาวน์โหลด APK ได้โดยตรง ไม่ต้องติดตั้ง Client"):en?"Windows · Open the EXE directly. Mac and Linux test builds · Extract the full ZIP.":"Windows เปิด EXE ได้ทันที • Mac และ Linux รุ่นทดสอบ ให้แตก ZIP ก่อนเปิด";
+ notice.textContent=android?(en?"Mobile downloads are paused for maintenance.":"ปิดดาวน์โหลดมือถือชั่วคราวระหว่างปรับปรุงระบบ"):en?"Windows · Open the EXE directly. Mac and Linux test builds · Extract the full ZIP.":"Windows เปิด EXE ได้ทันที • Mac และ Linux รุ่นทดสอบ ให้แตก ZIP ก่อนเปิด";
 }
 lang.onclick=()=>{en=!en;render();try{localStorage.setItem('stillLang',en?'en':'th')}catch{}};
 const modal=$('dialog'),gallery=[...document.querySelectorAll('.grid button')];
