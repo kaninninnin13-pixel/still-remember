@@ -19,12 +19,12 @@ jobs:
           set -euo pipefail
           if [ "$RUNNER_OS" = macOS ]; then
             file=Client-macOS.zip
-            sha=55a49eb561e5185ebd7ac8815e1bf3c9ddd02eb35e69467a8fee43980c9b8aa9
+            sha=00299ea4f6c5e62a80fe999d90f4041f0a7509a778f8a3faf30967725cfe9baf
           else
             file=Client-Linux.zip
-            sha=5b74bbb0bb11ca7440d685dc0f8da8a8f7b02164b88bab8a6ca3d45cd93c42e6
+            sha=477f4983c30d5a51e02321076d2ff282c0ac32f0f6cd4b25e4cd7a032fea182b
           fi
-          gh release download v7.6.2 -R "$GITHUB_REPOSITORY" -p "$file"
+          gh release download v7.6.3 -R "$GITHUB_REPOSITORY" -p "$file"
           echo "$sha  $file" | shasum -a 256 -c -
       - name: Exercise native controls
         env:
